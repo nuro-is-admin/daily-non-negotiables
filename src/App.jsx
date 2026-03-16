@@ -97,7 +97,10 @@ const DEFAULT_HABITS = {
 };
 
 // ─── Utilities ───────────────────────────────────────────────────────────────
-const dateKey = (d) => d.toISOString().split("T")[0];
+const dateKey = (d) => {
+  const est = new Date(d.toLocaleString("en-US", { timeZone: "America/New_York" }));
+  return `${est.getFullYear()}-${String(est.getMonth() + 1).padStart(2, "0")}-${String(est.getDate()).padStart(2, "0")}`;
+};
 const today = () => dateKey(new Date());
 const daysInMonth = (y, m) => new Date(y, m + 1, 0).getDate();
 const monthName = (m) => ["January","February","March","April","May","June","July","August","September","October","November","December"][m];
